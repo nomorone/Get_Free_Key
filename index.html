@@ -25,11 +25,7 @@
       box-shadow: 0 10px 30px rgba(0,0,0,0.4);
     }
 
-    h2 {
-      margin-bottom: 20px;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-    }
+    h2 { margin-bottom: 20px; }
 
     #result {
       margin: 20px 0 14px;
@@ -42,7 +38,6 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: 0.3s;
     }
 
     .loading-box {
@@ -51,8 +46,6 @@
       align-items: center;
       gap: 10px;
       margin-bottom: 16px;
-      min-height: 54px;
-      justify-content: center;
     }
 
     .spinner {
@@ -64,16 +57,8 @@
       animation: spin 0.8s linear infinite;
     }
 
-    .loading-text {
-      font-size: 13px;
-      color: rgba(255,255,255,0.8);
-      letter-spacing: 0.3px;
-    }
-
     @keyframes spin {
-      to {
-        transform: rotate(360deg);
-      }
+      to { transform: rotate(360deg); }
     }
 
     button {
@@ -86,119 +71,106 @@
       font-size: 15px;
       font-weight: bold;
       cursor: pointer;
-      transition: 0.2s;
-    }
-
-    button:hover:not(:disabled) {
-      transform: scale(1.03);
-      background: #00a383;
-    }
-
-    button:active:not(:disabled) {
-      transform: scale(0.98);
     }
 
     button:disabled {
-      opacity: 0.7;
-      cursor: not-allowed;
-    }
-
-    .footer {
-      margin-top: 15px;
-      font-size: 12px;
       opacity: 0.6;
+      cursor: not-allowed;
     }
   </style>
 </head>
 <body>
 
-  <div class="card">
-    <h2>Free Key Generator</h2>
+<div class="card">
+  <h2>Key Generator</h2>
 
-    <div id="result">key here</div>
+  <div id="result">Key Here</div>
 
-    <div class="loading-box" id="loadingBox">
-      <div class="spinner"></div>
-      <div class="loading-text" id="loadingText">Scanning database...</div>
-    </div>
-
-    <button id="getKeyBtn" onclick="getKey()">Get Key</button>
-
-    <div class="footer">anon corp</div>
+  <div class="loading-box" id="loadingBox">
+    <div class="spinner"></div>
+    <div>Generating...</div>
   </div>
 
-  <script>
-    const keys = [
-      "Net_Key_Free_178394652731846",
-      "Net_Key_Free_165827304918273",
-      "Net_Key_Free_192746538102945",
-      "Net_Key_Free_134985720618374",
-      "Net_Key_Free_187203946571820",
-      "Net_Key_Free_159384726018392",
-      "Net_Key_Free_121938475602938",
-      "Net_Key_Free_176502938417562",
-      "Net_Key_Free_143829175602394",
-      "Net_Key_Free_198374650192837",
-      "Net_Key_Free_167829403561928",
-      "Net_Key_Free_154938271609283",
-      "Net_Key_Free_189274650193847",
-      "Net_Key_Free_132847596018374",
-      "Net_Key_Free_176593820174659",
-      "Net_Key_Free_145820937461028",
-      "Net_Key_Free_191038475620394",
-      "Net_Key_Free_123984756018273",
-      "Net_Key_Free_168274950613847",
-      "Net_Key_Free_157392846019283",
-      "Net_Key_Free_182746593018374",
-      "Net_Key_Free_134820975613948",
-      "Net_Key_Free_179384650182736",
-      "Net_Key_Free_160293847561029",
-      "Net_Key_Free_198475620193847",
-      "Net_Key_Free_142938756019283",
-      "Net_Key_Free_171820394756102",
-      "Net_Key_Free_153947620183746",
-      "Net_Key_Free_186502938471029",
-      "Net_Key_Free_124938756019384",
-      "Net_Key_Free_176184529638471",
-      "Net_Key_Free_143762819504826",
-      "Net_Key_Free_198150472693814",
-      "Net_Key_Free_121675894308562",
-      "Net_Key_Free_167928451736904",
-      "Net_Key_Free_154203786491825",
-      "Net_Key_Free_189634275108394",
-      "Net_Key_Free_132509874618273",
-      "Net_Key_Free_175814926307581",
-      "Net_Key_Free_146392857104938"
-    ];
+  <button id="mainBtn" onclick="handleAction()">Get Key</button>
+</div>
 
-    const loadingMessages = [
-      "Generate key"
-    ];
+<script>
+const keys = [
+"Net_Key_Free_178394652731846","Net_Key_Free_165827304918273","Net_Key_Free_192746538102945",
+"Net_Key_Free_134985720618374","Net_Key_Free_187203946571820","Net_Key_Free_159384726018392",
+"Net_Key_Free_121938475602938","Net_Key_Free_176502938417562","Net_Key_Free_143829175602394",
+"Net_Key_Free_198374650192837","Net_Key_Free_167829403561928","Net_Key_Free_154938271609283",
+"Net_Key_Free_189274650193847","Net_Key_Free_132847596018374","Net_Key_Free_176593820174659",
+"Net_Key_Free_145820937461028","Net_Key_Free_191038475620394","Net_Key_Free_123984756018273",
+"Net_Key_Free_168274950613847","Net_Key_Free_157392846019283","Net_Key_Free_182746593018374",
+"Net_Key_Free_134820975613948","Net_Key_Free_179384650182736","Net_Key_Free_160293847561029",
+"Net_Key_Free_198475620193847","Net_Key_Free_142938756019283","Net_Key_Free_171820394756102",
+"Net_Key_Free_153947620183746","Net_Key_Free_186502938471029","Net_Key_Free_124938756019384",
+"Net_Key_Free_176184529638471","Net_Key_Free_143762819504826","Net_Key_Free_198150472693814",
+"Net_Key_Free_121675894308562","Net_Key_Free_167928451736904","Net_Key_Free_154203786491825",
+"Net_Key_Free_189634275108394","Net_Key_Free_132509874618273","Net_Key_Free_175814926307581",
+"Net_Key_Free_146392857104938",
 
-    function getKey() {
-      const result = document.getElementById("result");
-      const btn = document.getElementById("getKeyBtn");
-      const loadingBox = document.getElementById("loadingBox");
-      const loadingText = document.getElementById("loadingText");
+"Net_Key_Free_167483920156482","Net_Key_Free_152938746019283","Net_Key_Free_189203746501928",
+"Net_Key_Free_134875620193847","Net_Key_Free_176520394871029","Net_Key_Free_145739201846392",
+"Net_Key_Free_198274650192837","Net_Key_Free_123847560192834","Net_Key_Free_168394750182736",
+"Net_Key_Free_157203948561028","Net_Key_Free_182938475601928","Net_Key_Free_134762095183746",
+"Net_Key_Free_179502938471029","Net_Key_Free_160384756019283","Net_Key_Free_198203746519283",
+"Net_Key_Free_142857390184726","Net_Key_Free_171039284756102","Net_Key_Free_153928746019283",
+"Net_Key_Free_186203948561029","Net_Key_Free_124875620193847","Net_Key_Free_176938475610283",
+"Net_Key_Free_143820594761029","Net_Key_Free_198475620193847","Net_Key_Free_121847560192837",
+"Net_Key_Free_167203948561028","Net_Key_Free_154938475610283","Net_Key_Free_189502938471029",
+"Net_Key_Free_132847560192837","Net_Key_Free_175203948561029","Net_Key_Free_146938475610283",
+"Net_Key_Free_167384756019283","Net_Key_Free_152847560192837","Net_Key_Free_189203948561029",
+"Net_Key_Free_134938475610283","Net_Key_Free_176502938471029","Net_Key_Free_145847560192837",
+"Net_Key_Free_198203948561029","Net_Key_Free_123938475610283","Net_Key_Free_168502938471029",
+"Net_Key_Free_157847560192837"
+];
 
-      btn.disabled = true;
-      result.style.display = "none";
-      loadingBox.style.display = "flex";
+let currentKey = null;
+let isGenerated = false;
 
-      const randomMessage = loadingMessages[Math.floor(Math.random() * loadingMessages.length)];
-      loadingText.textContent = randomMessage;
+function handleAction() {
+  if (!isGenerated) generateKey();
+  else copyKey();
+}
 
-      setTimeout(() => {
-        const randomIndex = Math.floor(Math.random() * keys.length);
-        const randomKey = keys[randomIndex];
+function generateKey() {
+  const result = document.getElementById("result");
+  const btn = document.getElementById("mainBtn");
+  const loading = document.getElementById("loadingBox");
 
-        loadingBox.style.display = "none";
-        result.style.display = "flex";
-        result.textContent = randomKey;
-        btn.disabled = false;
-      }, 1800);
-    }
-  </script>
+  btn.disabled = true;
+  result.style.display = "none";
+  loading.style.display = "flex";
+
+  setTimeout(() => {
+    const randomIndex = Math.floor(Math.random() * keys.length);
+    currentKey = keys[randomIndex];
+
+    loading.style.display = "none";
+    result.style.display = "flex";
+    result.textContent = currentKey;
+
+    btn.textContent = "Copy";
+    btn.disabled = false;
+    isGenerated = true;
+  }, 1500);
+}
+
+function copyKey() {
+  const btn = document.getElementById("mainBtn");
+
+  navigator.clipboard.writeText(currentKey);
+
+  btn.textContent = "Copied!";
+
+  setTimeout(() => {
+    btn.textContent = "Get Key";
+    isGenerated = false;
+  }, 1000);
+}
+</script>
 
 </body>
 </html>
