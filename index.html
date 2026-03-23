@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Gacha Key</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      color: #fff;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 30px;
+      width: 340px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    #result {
+      margin: 20px 0 14px;
+      padding: 14px;
+      border-radius: 12px;
+      background: #1e1e1e;
+      font-size: 14px;
+      word-break: break-all;
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.3s;
+    }
+
+    .loading-box {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      min-height: 54px;
+      justify-content: center;
+    }
+
+    .spinner {
+      width: 28px;
+      height: 28px;
+      border: 3px solid rgba(255,255,255,0.2);
+      border-top: 3px solid #00b894;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    .loading-text {
+      font-size: 13px;
+      color: rgba(255,255,255,0.8);
+      letter-spacing: 0.3px;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    button {
+      padding: 12px;
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      background: #00b894;
+      color: white;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover:not(:disabled) {
+      transform: scale(1.03);
+      background: #00a383;
+    }
+
+    button:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    button:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    .footer {
+      margin-top: 15px;
+      font-size: 12px;
+      opacity: 0.6;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h2>Free Key Generator</h2>
+
+    <div id="result">key here</div>
+
+    <div class="loading-box" id="loadingBox">
+      <div class="spinner"></div>
+      <div class="loading-text" id="loadingText">Scanning database...</div>
+    </div>
+
+    <button id="getKeyBtn" onclick="getKey()">Get Key</button>
+
+    <div class="footer">anon corp</div>
+  </div>
+
+  <script>
+    const keys = [
+      "Net_Key_Free_178394652731846",
+      "Net_Key_Free_165827304918273",
+      "Net_Key_Free_192746538102945",
+      "Net_Key_Free_134985720618374",
+      "Net_Key_Free_187203946571820",
+      "Net_Key_Free_159384726018392",
+      "Net_Key_Free_121938475602938",
+      "Net_Key_Free_176502938417562",
+      "Net_Key_Free_143829175602394",
+      "Net_Key_Free_198374650192837",
+      "Net_Key_Free_167829403561928",
+      "Net_Key_Free_154938271609283",
+      "Net_Key_Free_189274650193847",
+      "Net_Key_Free_132847596018374",
+      "Net_Key_Free_176593820174659",
+      "Net_Key_Free_145820937461028",
+      "Net_Key_Free_191038475620394",
+      "Net_Key_Free_123984756018273",
+      "Net_Key_Free_168274950613847",
+      "Net_Key_Free_157392846019283",
+      "Net_Key_Free_182746593018374",
+      "Net_Key_Free_134820975613948",
+      "Net_Key_Free_179384650182736",
+      "Net_Key_Free_160293847561029",
+      "Net_Key_Free_198475620193847",
+      "Net_Key_Free_142938756019283",
+      "Net_Key_Free_171820394756102",
+      "Net_Key_Free_153947620183746",
+      "Net_Key_Free_186502938471029",
+      "Net_Key_Free_124938756019384",
+      "Net_Key_Free_176184529638471",
+      "Net_Key_Free_143762819504826",
+      "Net_Key_Free_198150472693814",
+      "Net_Key_Free_121675894308562",
+      "Net_Key_Free_167928451736904",
+      "Net_Key_Free_154203786491825",
+      "Net_Key_Free_189634275108394",
+      "Net_Key_Free_132509874618273",
+      "Net_Key_Free_175814926307581",
+      "Net_Key_Free_146392857104938"
+    ];
+
+    const loadingMessages = [
+      "Generate key"
+    ];
+
+    function getKey() {
+      const result = document.getElementById("result");
+      const btn = document.getElementById("getKeyBtn");
+      const loadingBox = document.getElementById("loadingBox");
+      const loadingText = document.getElementById("loadingText");
+
+      btn.disabled = true;
+      result.style.display = "none";
+      loadingBox.style.display = "flex";
+
+      const randomMessage = loadingMessages[Math.floor(Math.random() * loadingMessages.length)];
+      loadingText.textContent = randomMessage;
+
+      setTimeout(() => {
+        const randomIndex = Math.floor(Math.random() * keys.length);
+        const randomKey = keys[randomIndex];
+
+        loadingBox.style.display = "none";
+        result.style.display = "flex";
+        result.textContent = randomKey;
+        btn.disabled = false;
+      }, 1800);
+    }
+  </script>
+
+</body>
+</html>
